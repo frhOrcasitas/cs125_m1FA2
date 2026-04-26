@@ -2,6 +2,7 @@
 .STACK 100h
 
 .DATA
+    ; Enters two numbers and a chosen operator (1 for Addition, 2 for Subtraction, 3 for Multiplication, 4 for Division)
     msg1      db 'Enter first number: $'
     msg2      db 13,10,'Enter second number: $'
     msg3      db 13,10,'CHoose Operation (1=ADD,2=SUB,3=MUL,4=DIV): $'
@@ -14,7 +15,7 @@ main PROC
     mov AX, @data
     mov DS, AX
 
-    ; ---------- Input first number ----------
+    ; Input first number 
     lea DX, msg1
     mov AH, 09h
     int 21h
@@ -22,7 +23,7 @@ main PROC
     cALl read_num
     push AX
 
-    ; ---------- Input second number ----------
+    ; Input second number 
     lea DX, msg2
     mov AH, 09h
     int 21h
@@ -31,7 +32,7 @@ main PROC
     mov BX, AX
     pop AX
 
-    ; ---------- Input operation ----------
+    ; Input operation 
     push AX
     push BX
 
@@ -48,7 +49,7 @@ main PROC
     pop BX
     pop AX
 
-    ; ---------- Select operation ----------
+    ;  Select operation 
     cmp CL, 1
     je do_add
     cmp CL, 2
@@ -102,7 +103,7 @@ exit_prog:
 
 main ENDP
 
-; ===================== READ NUMBER =====================
+;  READ NUMBER 
 read_num PROC
     push BX
     push CX
@@ -130,7 +131,7 @@ read_done:
     ret
 read_num ENDP
 
-; ===================== PRINT NUMBER =====================
+;  PRINT NUMBER 
 print_num PROC
     push AX
     push BX
